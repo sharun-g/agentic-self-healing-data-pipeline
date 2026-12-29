@@ -44,7 +44,7 @@ def save_gold(df, table_name):
     max_active_runs=1,
     max_active_tasks=1
 )
-def olist_gold_pipeline():
+def olist_gold_layer():
 
     # GOLD TABLE 1: FACT SALES
 
@@ -269,4 +269,4 @@ def olist_gold_pipeline():
     product = create_product_performance()
 
 
-olist_gold_pipeline()
+olist_gold_layer()

@@ -141,15 +141,15 @@ CSV_FILES = [
 
 
 @dag(
-    dag_id="olist_csv_ingestion",
+    dag_id="olist_bronze_layer",
     start_date=datetime(2026, 1, 1),
     schedule=None,
     catchup=False,
     max_active_tasks=1,
     max_active_runs=1,
-    tags=["olist", "pyspark", "ingestion"]
+    #tags=["olist", "pyspark", "ingestion"]
 )
-def olist_pipeline():
+def olist_bronze_layer():
 
     @task
     def process_csv(file_name):
@@ -186,9 +186,7 @@ def olist_pipeline():
             # Save as Parquet
             table_name = os.path.splitext(file_name)[0]
 
-            output_path = (
-                f"/opt/airflow/data/processed/{table_name}"
-            )
+            output_path = f"/opt/airflow/data/bronze/{table_name}"
 
             df.write.mode("overwrite").parquet(output_path)
 
@@ -209,4 +207,4 @@ def olist_pipeline():
     return processed_paths
 
 
-olist_pipeline()
+olist_bronze_layer()
